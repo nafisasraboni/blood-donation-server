@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: blood-donation-server
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: MONGODB_URI
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: SERVER_BASE_URL
+        value: https://api.blood.sraboni.dev
+      - key: CLIENT_URL
+        value: https://blood.sraboni.dev
+      - key: CORS_ORIGIN
+        value: https://blood.sraboni.dev
+      - key: SSLCOMMERZ_STORE_ID
+        sync: false
+      - key: SSLCOMMERZ_STORE_PASSWORD
+        sync: false
+      - key: SSLCOMMERZ_IS_SANDBOX
+        value: "true"
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@blooddonation.dev
+      - key: ADMIN_PASSWORD
+        sync: false
