@@ -3,7 +3,7 @@
 Express + TypeScript + MongoDB backend for the LifeDrop blood donation platform.
 
 - **API (live):** https://api.blood.sraboni.dev
-- **Frontend (live):** https://blood.sraboni.dev
+- **Frontend (live):** https://lifedrop.sraboni.dev
 - **Client repository:** https://github.com/nafisasraboni/blood-donation-client
 - **Server repository:** https://github.com/nafisasraboni/blood-donation-server
 - **Author:** Nafisa Tabassum Sraboni
@@ -56,7 +56,7 @@ Copy `.env.example` to `.env` and fill in:
 | `MONGODB_URI` | Yes | MongoDB Atlas URI |
 | `BETTER_AUTH_SECRET` | Yes | Long random secret for BetterAuth/JWT/JWKS encryption |
 | `SERVER_BASE_URL` | Yes | Public API URL, e.g. `https://api.blood.sraboni.dev` |
-| `CLIENT_URL` | Yes | Public frontend URL, e.g. `https://blood.sraboni.dev` |
+| `CLIENT_URL` | Yes | Public frontend URL, e.g. `https://lifedrop.sraboni.dev` |
 | `CORS_ORIGIN` | Yes | Comma-separated allowed origins |
 | `SSLCOMMERZ_STORE_ID` | Funding | SSLCommerz store ID |
 | `SSLCOMMERZ_STORE_PASSWORD` | Funding | SSLCommerz store password |
@@ -131,8 +131,8 @@ Production variables should include:
 
 ```env
 SERVER_BASE_URL=https://api.blood.sraboni.dev
-CLIENT_URL=https://blood.sraboni.dev
-CORS_ORIGIN=https://blood.sraboni.dev
+CLIENT_URL=https://lifedrop.sraboni.dev
+CORS_ORIGIN=https://lifedrop.sraboni.dev
 SSLCOMMERZ_IS_SANDBOX=true
 ```
 
