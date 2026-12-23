@@ -13,8 +13,17 @@ router.post("/", async (req, res) => {
     res.status(400).json({ success: false, message: "Message is too long" });
     return;
   }
-  const reply = await askDeepseek(message);
-  res.json({ success: true, data: { reply } });
+
+  try {
+    const reply = await askDeepseek(message);
+    res.json({ success: true, data: { reply } });
+  } catch (error) {
+    console.error("Chatbot request failed:", error);
+    res.status(502).json({
+      success: false,
+      message: "The blood donation assistant is temporarily unavailable. Please try again shortly.",
+    });
+  }
 });
 
 export default router;
