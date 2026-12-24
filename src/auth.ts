@@ -2,8 +2,37 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { bearer, jwt } from "better-auth/plugins";
 import { APIError, createAuthMiddleware } from "better-auth/api";
-import { db, usersCollection } from "./db.js";
+import { getDb, hasRequestContext, usersCollection } from "./db.js";
 import { env } from "./env.js";
+
+// Better Auth resolves the database lazily on every call, so a proxy lets the
+// same auth instance work with a per-request MongoDB connection in Workers
+// while Node keeps using its shared client. Module-init index creation has no
+// request context, so collections are silently skipped until a real request.
+const mongodbDatabaseProxy = new Proxy({} as ReturnType<typeof getDb>, {
+  get(_target, property) {
+    const database = getDb();
+    const value = (database as unknown as Record<PropertyKey, unknown>)[property];
+    if (typeof value !== "function") return value;
+    if (property === "collection") {
+      return (...args: unknown[]) => {
+        const collection = (value as (...a: unknown[]) => Record<PropertyKey, unknown>).apply(database, args);
+        if (hasRequestContext()) return collection;
+        return new Proxy(collection, {
+          get(target, key) {
+            const member = (target as Record<PropertyKey, unknown>)[key];
+            if (["createIndex", "listIndexes"].includes(String(key))) {
+              return async () => ({ acknowledged: true, createdCollectionAutomatically: false, numIndexesBefore: 0, numIndexesAfter: 0 });
+            }
+            return typeof member === "function" ? member.bind(target) : member;
+          },
+        });
+      };
+    }
+    return value.bind(database);
+  },
+});
+
 
 type PlatformUser = {
   role?: string;
@@ -16,7 +45,7 @@ type PlatformUser = {
 };
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db),
+  database: mongodbAdapter(mongodbDatabaseProxy),
   baseURL: env.serverBaseUrl,
   secret: env.betterAuthSecret,
   emailAndPassword: {

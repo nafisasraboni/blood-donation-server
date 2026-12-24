@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lifedrop-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "account_id": "1d46eaac6b7c875ec2ab4a90a5e0a2fe",
+  "observability": { "enabled": true },
+  "routes": [{ "pattern": "api.blood.sraboni.dev", "custom_domain": true }],
+  "vars": {
+    "SERVER_BASE_URL": "https://api.blood.sraboni.dev",
+    "CLIENT_URL": "https://lifedrop.sraboni.dev",
+    "CORS_ORIGIN": "https://lifedrop.sraboni.dev",
+    "SSLCOMMERZ_IS_SANDBOX": "true"
+  }
+}

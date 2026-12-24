@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { auth } from "../src/auth.js";
 import { usersCollection } from "../src/db.js";
 import { env } from "../src/env.js";

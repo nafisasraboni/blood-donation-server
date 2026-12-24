@@ -4,12 +4,14 @@
   "description": "Blood Donation Application - Express API server (CAT_0002)",
   "main": "dist/src/index.js",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch src/node.ts",
     "build": "tsc",
-    "start": "node dist/src/index.js",
+    "start": "node dist/src/node.js",
     "seed:admin": "tsx scripts/seed-admin.ts",
     "typecheck": "tsc --noEmit",
-    "seed:admin:prod": "node dist/scripts/seed-admin.js"
+    "seed:admin:prod": "node dist/scripts/seed-admin.js",
+    "dev:worker": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy"
   },
   "repository": {
     "type": "git",
@@ -24,11 +26,13 @@
   },
   "homepage": "https://github.com/nafisasraboni/blood-donation-server#readme",
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.31",

@@ -116,9 +116,26 @@ npm run seed:admin       # create/ensure admin from .env
 npm run seed:admin:prod  # run compiled seed script after build
 ```
 
-## Deployment (Render)
+## Deployment (Cloudflare Workers)
 
-A `render.yaml` blueprint is included. Build and start commands:
+The Express app runs on Cloudflare Workers through the native Node compatibility
+layer (`cloudflare:node`), with a request-scoped MongoDB connection per request.
+
+```bash
+npm install
+npx wrangler secret put MONGODB_URI
+npx wrangler secret put BETTER_AUTH_SECRET
+npx wrangler secret put DEEPSEEK_API_KEY
+npx wrangler secret put SSLCOMMERZ_STORE_ID
+npx wrangler secret put SSLCOMMERZ_STORE_PASSWORD
+npm run deploy
+```
+
+The custom domain `api.blood.sraboni.dev` is configured in `wrangler.jsonc`.
+Local Worker development uses `npm run dev:worker` (with `.dev.vars`) and the
+plain Node server still runs with `npm run dev` / `npm start`.
+
+A `render.yaml` blueprint is also included for a traditional Node host. Build and start commands:
 
 ```bash
 npm install && npm run build

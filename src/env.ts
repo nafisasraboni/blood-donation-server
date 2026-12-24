@@ -1,5 +1,3 @@
-import "dotenv/config";
-
 const required = ["MONGODB_URI", "BETTER_AUTH_SECRET"];
 
 for (const key of required) {
