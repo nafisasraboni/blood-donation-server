@@ -12,18 +12,15 @@ Express + TypeScript + MongoDB backend for the LifeDrop blood donation platform.
 
 The API powers authentication, role-based permissions, donor search, donation request workflows, user management, platform statistics, SSLCommerz funding, and the DeepSeek blood donation chatbot.
 
-## Admin Credentials
+## Admin Account
 
-| Field | Value |
-| --- | --- |
-| Email | `admin@blooddonation.dev` |
-| Password | `Admin@2026` |
-
-Created with:
+The admin account is created with:
 
 ```bash
 npm run seed:admin
 ```
+
+`ADMIN_EMAIL` and `ADMIN_PASSWORD` are read from environment variables; no admin password is committed to this repository. Use a strong, unique password in production.
 
 ## Features
 

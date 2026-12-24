@@ -6,6 +6,11 @@ import { env } from "../src/env.js";
 const email = env.adminEmail.trim().toLowerCase();
 const password = env.adminPassword;
 
+if (!password) {
+  console.error("ADMIN_PASSWORD is not set. Provide it in .env before seeding the admin account.");
+  process.exit(1);
+}
+
 try {
   const existing = await usersCollection().findOne({ email });
   if (!existing) {

@@ -23,5 +23,5 @@ export const env = {
   sslcommerzSandbox: process.env.SSLCOMMERZ_IS_SANDBOX !== "false",
   deepseekApiKey: process.env.DEEPSEEK_API_KEY || "",
   adminEmail: process.env.ADMIN_EMAIL || "admin@blooddonation.dev",
-  adminPassword: process.env.ADMIN_PASSWORD || "Admin@2026",
+  adminPassword: process.env.ADMIN_PASSWORD || "",
 };
